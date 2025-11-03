@@ -38,7 +38,6 @@ func main() {
 	})
 
 	http.HandleFunc("/deleteTodo", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Println("hi")
 		var i ButtonName
 		err := json.NewDecoder(r.Body).Decode(&i)
 		if err != nil {
@@ -46,15 +45,28 @@ func main() {
 			return
 		}
 		sIndex := strings.Replace(i.Index, "todo-", "", 1)
-		fmt.Println(sIndex)
 		index, err := strconv.Atoi(sIndex)
 		if err == nil {
 			todos = append(todos[:index], todos[index+1:]...)
-			fmt.Println(todos)
-
 			http.Redirect(w, r, "/", http.StatusSeeOther)
 		}
+	})
 
+	http.HandleFunc("/updateTodo", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == "POST" {
+			r.ParseForm()
+			todo := r.FormValue("updateTodoInput")
+			if todo != "" {
+				index := r.FormValue("updateIndex")
+				index = strings.Replace(index, "updateTodo-", "", 1)
+				i, err := strconv.Atoi(index)
+				if err == nil {
+					todos[i] = todo
+				}
+			}
+
+		}
+		http.Redirect(w, r, "/", http.StatusSeeOther)
 	})
 
 	http.ListenAndServe(":8080", nil)

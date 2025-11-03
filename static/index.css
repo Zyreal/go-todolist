@@ -17,3 +17,26 @@ li {
 #todo {
     flex: 1 1 0px;
 }
+
+.updateTodoInput {
+    margin: auto;
+}
+
+body {
+    position: relative;
+    height: 90vh;
+}
+
+#updatePage {
+    z-index: 6;
+    position: absolute;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    display: none;
+    background-color: rgba(0,0,0,0.1);
+}
+
+#mainPage {
+    position: relative;
+}

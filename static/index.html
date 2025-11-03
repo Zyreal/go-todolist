@@ -6,29 +6,45 @@
     <h1>
         Todo List :33
     </h1>
-    <form action="/addTodo" method="POST">
-        <input name="todo"/>
-        <button type="submit">Add Todo</button>
-    </form>
-    <div>
-        <ul>
-            {{range $i, $todo := .}}
-            <li>
-                <div id="todo">
-                    {{$todo}}
-                </div>
-                <button id="deleteTodo" class="todo-{{$i}}">delete</button>
-            </li>
-            {{end}}
-        </ul>
+    <div id="updatePage">
+        <h1> Updating </h1>
+        <form action="/updateTodo" method="POST">
+            <input name="updateTodoInput">
+            <input name="updateIndex" id="updateIndex" style="display: none">
+            <button id="updateTodo" type="submit">update</button>
+        </form>
     </div>
+    <div id="mainPage">
+        <form action="/addTodo" method="POST">
+            <input name="todo"/>
+            <button type="submit">Add Todo</button>
+        </form>
+        <div>
+            <ul>
+                {{range $i, $todo := .}}
+                <li>
+                    <div id="todo">
+                        {{$todo}}
+                    </div>
+                    <button id="deleteTodo" class="todo-{{$i}}">delete</button>
+                    <!-- <input class="updateTodoInput"> -->
+                    <button id="updateTodoReveal" class="updateTodo-{{$i}}">Update Todo</button>
+                </li>
+                {{end}}
+            </ul>
+        </div>
+    </div>
+
+   
 </body>
 
 <script>
-    const deleteButton = document.querySelectorAll("#deleteTodo")
-    deleteButton.forEach(e => {
+    var updatePage = document.getElementById("updatePage")
+    var updateIndex = document.getElementById("updateIndex")
+    
+
+    document.querySelectorAll("#deleteTodo").forEach(e => {
         e.addEventListener('click', function() {
-            // console.log("sending", e.className)
             (async () => {
                 const res = await fetch("/deleteTodo", {
                     method: 'POST',
@@ -42,5 +58,16 @@
             })();
 
         })
+    })
+
+    document.querySelectorAll("#updateTodoReveal").forEach(e => {
+        e.addEventListener('click', function () {
+            updatePage.style.display = "block";
+            updateIndex.value = this.className
+        })
+    })
+
+    document.getElementById("#updateTodo").addEventListener('click', function() {
+        updatePage.style.display = "none";
     })
 </script>
