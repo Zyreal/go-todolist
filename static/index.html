@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<head>
+    <link rel="stylesheet" href="/static/index.css">
+</head>
+<body>
+    <h1>
+        Todo List :33
+    </h1>
+    <form action="/addTodo" method="POST">
+        <input name="todo"/>
+        <button type="submit">Add Todo</button>
+    </form>
+    <div>
+        <ul>
+            {{range $i, $todo := .}}
+            <li>
+                <div id="todo">
+                    {{$todo}}
+                </div>
+                <button id="deleteTodo" class="todo-{{$i}}">delete</button>
+            </li>
+            {{end}}
+        </ul>
+    </div>
+</body>
+
+<script>
+    const deleteButton = document.querySelectorAll("#deleteTodo")
+    deleteButton.forEach(e => {
+        e.addEventListener('click', function() {
+            // console.log("sending", e.className)
+            (async () => {
+                const res = await fetch("/deleteTodo", {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({index: e.className})
+                })
+                .then(() => window.location.reload());
+            })();
+
+        })
+    })
+</script>
